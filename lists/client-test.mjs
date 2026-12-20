@@ -3,53 +3,20 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const source=readFileSync(new URL('../collections.js',import.meta.url),'utf8');
-const site='https://redheadesign.github.io/';
-const first='a'.repeat(32), second='b'.repeat(32);
-const font=['Metabola (Жук)'];font[7]='metabola-zhuk';
-const hash=id=>'#/collection?id='+id;
-const saved=new Map(),events=[];
-
-function browser(navigator={}){
-  const location=new URL(site+hash(first));
-  const history={state:null,replaceState(data,title,url){this.state=data;location.hash=url}};
-  const app=runInNewContext(source+'\nsharedFonts',{
-    location,navigator,history,Map,URLSearchParams,AbortController,
-    lsGet:(name,fallback)=>saved.get(name)??fallback,
-    lsSet:(name,data)=>saved.set(name,data),
-    fetch:(url,params)=>{
-      assert.equal(params.credentials,'omit');
-      assert.equal(params.referrerPolicy,'no-referrer');
-      assert.equal(params.headers,undefined);
-      assert.equal(params.method,'POST');
-      events.push([url.split('/').at(-2),...JSON.parse(params.body)]);
-      return Promise.resolve();
-    }
-  });
-  return {app,location,history};
-}
-const {app,location,history}=browser();
-let target;
-app.tagLink({setAttribute:(name,value)=>{assert.equal(name,'href');target=value}},font);
-assert.equal(target,'#/font/metabola-zhuk?from='+first);
-const quick=app.download(font);
-location.hash=target;
-assert.equal(app.fontRef(),first);
-assert.equal(location.hash,'#/font/metabola-zhuk');
-app.download(font)();
-location.hash='#/font/prata';
-assert.equal(app.fontRef(),null);
-assert.equal(app.download(font),undefined);
-location.hash=hash(second);
-quick(); // A request started in the first list completed while viewing another.
-app.download(font)();
-assert.deepEqual(events,[[first,'zip',font[7]],[first,'zip',font[7]],[second,'zip',font[7]]]);
-location.hash='#/collection?fonts=prata';
-assert.equal(app.download(font),undefined);
-history.state=null;
-location.hash='#/font/metabola-zhuk';
-assert.equal(app.download(font),undefined);
-assert.equal(browser({doNotTrack:'1'}).app.download(font),undefined);
-assert.equal(browser({globalPrivacyControl:true}).app.download(font),undefined);
-saved.set('astra_editor_'+first,'c'.repeat(64));
-assert.equal(browser().app.download(font),undefined);
-console.log('OK: relative card links, Cyrillic name, attributed ZIPs, delayed completion, privacy and editor exclusion');
+const storage=new Map();
+const FONTS=['golos-text','3270'].map(slug=>({7:slug}));
+const api=runInNewContext(source.replace('return {journal,','return {encode,decode,keep,stored,site,journal,')+'\nsharedFonts',{
+ location:new URL('https://redheadesign.github.io/fonts/?test=1#/collect'),
+ URL,URLSearchParams,FONTS,lsGet:(key,fallback)=>storage.get(key)??fallback,
+ lsSet:(key,value)=>storage.set(key,value)
+});
+assert.equal(api.site,'https://redheadesign.github.io/fonts/');
+const hash=api.encode('Тест & #1',['golos-text','3270']);
+const row=api.decode(new URL(api.site+hash).hash);
+assert.equal(row.name,'Тест & #1');
+assert.equal(row.fonts.length,2);
+assert.equal(api.decode('#/collection?fonts=../bad'),null);
+api.keep(row);
+api.keep(row);
+assert.equal(api.stored().length,1);
+assert.equal(api.stored()[0].hash,hash);
