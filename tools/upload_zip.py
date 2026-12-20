@@ -9,7 +9,7 @@
 """
 import os, subprocess, sys, tempfile
 
-REPO = 'https://github.com/perasperadastranew/fonts'
+REPO = 'https://github.com/redheadesign/fonts'
 
 
 def git(*a, cwd, inp=None):

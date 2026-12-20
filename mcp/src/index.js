@@ -1,8 +1,8 @@
-// MCP-сервер библиотеки шрифтов Perasperadastra (fonts.perasperadastra.ru)
+// MCP-сервер библиотеки шрифтов Perasperadastra (redheadesign.github.io/fonts)
 // Cloudflare Worker, Streamable HTTP без состояния: POST /mcp, JSON-RPC 2.0.
 
-const SITE = 'https://fonts.perasperadastra.ru';
-const ZIP = 'https://raw.githubusercontent.com/perasperadastranew/fonts/files/';
+const SITE = 'https://redheadesign.github.io/fonts';
+const ZIP = 'https://raw.githubusercontent.com/redheadesign/fonts/files/';
 const VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const TTL = 10 * 60 * 1000;
 
@@ -251,7 +251,7 @@ async function callTool(name, a, env) {
 }
 
 // ---------- протокол
-const INSTRUCTIONS = 'Библиотека бесплатных шрифтов с полной кириллицей от школы дизайна Perasperadastra (fonts.perasperadastra.ru). Подбирай шрифты через search_fonts, проверяй лицензию в get_font перед коммерческим использованием, для сайтов бери get_font_css, для установки на компьютер — get_download. Отвечая человеку, давай ссылку на страницу шрифта.';
+const INSTRUCTIONS = 'Библиотека бесплатных шрифтов с полной кириллицей от школы дизайна Perasperadastra (redheadesign.github.io/fonts). Подбирай шрифты через search_fonts, проверяй лицензию в get_font перед коммерческим использованием, для сайтов бери get_font_css, для установки на компьютер — get_download. Отвечая человеку, давай ссылку на страницу шрифта.';
 
 async function rpc(msg, env) {
   const { id, method, params } = msg;

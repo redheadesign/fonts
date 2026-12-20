@@ -5,7 +5,7 @@
 import asyncio, json, os, re, subprocess, sys, zipfile, threading, http.server, functools, concurrent.futures as cf
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE=os.path.join(os.path.expanduser('~'),'.cache','pada-zips'); os.makedirs(CACHE,exist_ok=True)
-ZIP='https://raw.githubusercontent.com/perasperadastranew/fonts/files/{}.zip'
+ZIP='https://raw.githubusercontent.com/redheadesign/fonts/files/{}.zip'
 OPEN=re.compile(r'OFL|CC0|Public Domain|Apache|MIT|GUST|Ubuntu|Bitstream|BSD|Свободная|CC BY(?!-ND)|Creative Commons \(коммерция')
 JS=r"""()=>{const fe=n=>(typeof FEAT!=='undefined'&&FEAT[n])||null;
 return {sets:SETS.map(s=>({id:s[0],name:s[1],about:s[2]})),scen:SCEN.map(s=>({id:s[0],name:s[1],about:s[2]})),

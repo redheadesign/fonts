@@ -1,7 +1,7 @@
 # AGENTS.md — передача проекта (для Codex и других агентов)
 
-Библиотека бесплатных шрифтов с кириллицей школы Perasperadastra: https://fonts.perasperadastra.ru
-Репозиторий: https://github.com/perasperadastranew/fonts (публичный), GitHub Pages из ветки `main`.
+Библиотека бесплатных шрифтов с кириллицей школы Perasperadastra: https://redheadesign.github.io/fonts
+Репозиторий: https://github.com/redheadesign/fonts (публичный), GitHub Pages из ветки `main`.
 Владелец — Саша (Александр Сучков). Отвечать ему по-русски, коротко и по делу.
 
 **Сначала прочитай `CLAUDE.md`** — там обязательные правила (проверка перед пушем, добавление шрифтов,
@@ -43,8 +43,8 @@ pip install fonttools brotli numpy freetype-py playwright && python3 -m playwrig
 python3 tools/check.py          # обязательно, 0 ошибок
 python3 -m http.server 8765     # сайт на http://localhost:8765
 ```
-Сайт берёт шрифты с `https://fonts.perasperadastra.ru/web/...` (константа `REPO`). Без сети / для проверки
-незалитых шрифтов в Playwright подменяй эти запросы локальными файлами (`page.route('https://fonts.perasperadastra.ru/**', ...)` → `web/...`).
+Сайт берёт шрифты с `https://redheadesign.github.io/fonts/web/...` (константа `REPO`). Без сети / для проверки
+незалитых шрифтов в Playwright подменяй эти запросы локальными файлами (`page.route('https://redheadesign.github.io/fonts/**', ...)` → `web/...`).
 Смотри результат глазами (скриншоты) на разных классах: гротеск, антиква, акцидентный, моно, рукописный, узкий/капительный (например Inter, Yeseva One, Anton, JetBrains Mono, Shnobel, Amatic SC).
 
 ## Состояние (конец ноября 2026)

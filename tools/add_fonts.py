@@ -87,7 +87,7 @@ def make_zip(spec, sl, zdir):
         b = os.path.basename(p); b = b if re.search(r'\.(txt|md)$', b, re.I) else b + '.txt'
         z.write(p, f'{n}/{b}'); lic.append(b)
     z.writestr(f'{n}/SOURCE.txt', f"Шрифт: {n}\nСкачано: {today} с {spec['source']}\nАвтор: {spec['author']}\n")
-    z.writestr(f'{n}/ПРОЧТИ.txt', f"{n}\nАвтор: {spec['author']}\nЛицензия: {spec['license']}\nИсточник: {spec['source']}\n\nСкачано из библиотеки шрифтов школы Perasperadastra: https://fonts.perasperadastra.ru/#/font/{sl}\nУсловия использования — в файле лицензии рядом.\n")
+    z.writestr(f'{n}/ПРОЧТИ.txt', f"{n}\nАвтор: {spec['author']}\nЛицензия: {spec['license']}\nИсточник: {spec['source']}\n\nСкачано из библиотеки шрифтов школы Perasperadastra: https://redheadesign.github.io/fonts/#/font/{sl}\nУсловия использования — в файле лицензии рядом.\n")
     z.close(); open(os.path.join(zdir, sl + '.zip'), 'wb').write(buf.getvalue())
     return lic
 

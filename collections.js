@@ -1,11 +1,11 @@
-// Старые ссылки содержат снимок. В новых публичных ссылках только ID подборки.
+// Подборка хранится в ссылке и в журнале браузера.
 const sharedFonts=(function collections() {
- const key='astra_collections_v1', prefix='#/collection?', site='https://fonts.perasperadastra.ru/';
+ const key='astra_collections_v1', prefix='#/collection?', site=new URL('./',location.href).href;
  const titleOf=name=>String(name||'').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,60)||'Подборка шрифтов';
  const caption=n=>`${n} ${n%10===1&&n%100!==11?'шрифт':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'шрифта':'шрифтов'}`;
  const encode=(name,ids)=>prefix+'fonts='+ids.join(',')+'&'+new URLSearchParams({name:titleOf(name)});
  function decode(hash) {
-   if(typeof hash!=='string'||!hash.startsWith(prefix)||hash.length>2100) return null;
+   if(typeof hash!=='string'||!hash.startsWith(prefix)||hash.length>65536) return null;
    const args=new URLSearchParams(hash.slice(prefix.length));
    const ids=[...new Set((args.get('fonts')||'').split(',').filter(Boolean))];
    if(!ids.length||ids.some(id=>!/^[a-z0-9._-]{1,70}$/.test(id)))return null;
@@ -14,10 +14,10 @@ const sharedFonts=(function collections() {
    return {name,ids,fonts,hash:encode(name,ids)};
  }
 
- const api='https://pada-fonts-lists.perasperagram.workers.dev/lists';
+ const api=null;
  const liveHash=id=>prefix+'id='+id;
  const validId=id=>typeof id==='string' && /^[a-f0-9]{32}$/.test(id);
- const idFrom=hash=>/^#\/collection\?id=([0-9a-f]{32})$/.exec(hash)?.[1];
+ const idFrom=()=>null;
  const memory=new Map();
  const privateKey=id=>'astra_editor_'+id;
  const infoKey=id=>'astra_list_'+id;
@@ -35,31 +35,7 @@ const sharedFonts=(function collections() {
  let current;
  function leave(){current?.abort()}
  function start(){leave();current=new AbortController();return current.signal}
- async function request(id,{secret,method='GET',body,version,signal}={}){
-   if(id&&!validId(id))throw new Error('Invalid collection');
-   const headers={};
-   if(secret)headers.Authorization='Bearer '+secret;
-   if(body)headers['Content-Type']='application/json';
-   const task=new AbortController(),cancel=()=>task.abort();
-   if(signal?.aborted)cancel();
-   signal?.addEventListener('abort',cancel,{once:true});
-   const timer=setTimeout(cancel,12000);
-   try{
-     const res=await fetch(api+(id?'/'+id:'')+(version?'?v='+version:''),{
-       method,headers,body:JSON.stringify(body),credentials:'omit',cache:'no-store',
-       referrerPolicy:'no-referrer',redirect:'error',signal:task.signal
-     });
-     if(!res.ok)throw Object.assign(new Error('Collection request failed'),{status:res.status});
-     if(res.status===204)return null;
-     const data=await res.json();
-     if(!validId(data.id)||(id&&id!==data.id)||!Array.isArray(data.ids)||!Number.isSafeInteger(data.version))throw new Error('Invalid response');
-     const byId=new Map(FONTS.map(f=>[f[7],f]));
-     return {...data,name:titleOf(data.name),hash:liveHash(data.id),fonts:data.ids.map(slug=>byId.get(slug)).filter(Boolean)};
-   }finally{
-     clearTimeout(timer);
-     signal?.removeEventListener('abort',cancel);
-   }
- }
+ async function request(){throw new Error('Серверные подборки отключены')}
  function failure(e) {
    return ({
      400:'Проверьте название и состав подборки. Возможно, каталог изменился.',
@@ -209,7 +185,7 @@ const sharedFonts=(function collections() {
    app.innerHTML=`<div class="wrap library">
     <div class="lib-head"><h1>Бортовой журнал</h1>${create}</div>
     <div class="lib-line lib-intro"><p>В этом браузере сохранены ссылки на подборки и избранные шрифты.</p>
-    <button class="lib-link" id="libRestore" type="button">Ввести код редактора</button></div>
+    <button class="lib-link" hidden id="libRestore" type="button">Ввести код редактора</button></div>
     ${list.length?`<h2>Мои подборки</h2><div class="lib-saved">${list.map((x,i)=>`<div>
       <a href="${esc(x.hash)}"><b dir="auto">${esc(x.name)} ↗</b><small>${caption(x.id?x.count||0:x.fonts.length)} · ${label(x)}</small></a>
       ${x.id&&hasAccess(x.id)?`<button type="button" class="lib-jstats" data-stats="${i}" aria-label="Статистика подборки «${esc(x.name)}»">Статистика</button>`:''}
@@ -313,7 +289,7 @@ const sharedFonts=(function collections() {
       <input id="libTitle" maxlength="60" placeholder="Например, для титров" autocomplete="off">
       <div class="lib-line"><b id="libTotal" aria-live="polite"></b><button type="button" id="libToggle" class="lib-link" aria-expanded="false">Показать</button></div>
       <div id="libPicked"></div>
-      <p>${editing?'После сохранения все увидят изменения по прежней ссылке.':'Любой, у кого есть ссылка, увидит название и шрифты. Вы сможете менять их позже.'}</p>
+      <p>${editing?'После сохранения все увидят изменения по прежней ссылке.':'Любой, у кого есть ссылка, увидит название и шрифты. Для каждого варианта создаётся отдельная ссылка.'}</p>
       ${editing?`<div id="libConflict" hidden><a class="pill soft" href="${seed.hash}">Открыть новую версию</a><button type="button" class="lib-link" id="libSaveAs">Сохранить мои правки отдельно</button></div>`:''}
       <p id="libLimit" role="status"></p><button class="pill dark" id="libCreate" type="button" disabled>${editing?'Сохранить изменения':'Создать подборку'}</button>
      </section>
@@ -410,38 +386,13 @@ const sharedFonts=(function collections() {
    name.oninput=size;
    if(editing&&picked.size)$('#libToggle').click();
 
-   let creatingKey;
-   async function publish(asCopy=false){
-     if(!picked.size||submit.disabled||submit.closest('.lib-layout').inert)return;
-     const update=editing&&!asCopy;
-     const secret=update?access(seed.id):(creatingKey||=token());
-     const body={name:titleOf(name.value),ids:[...picked]};
-     if(update)body.version=seed.version;
-     const label=submit.textContent;
-     const layout=submit.closest('.lib-layout');
-     layout.inert=true;
-     submit.textContent='Сохраняем…';
-     try{
-       const row=await request(update?seed.id:null,{method:update?'PUT':'POST',secret,body});
-       remember(row.id,secret);
-       keep(row);
-       if(!update)countEvent('shared','create');
-       if(signal.aborted)return;
-       location.hash=row.hash;
-       toast(update?'Подборка обновлена':'Подборка создана');
-     }catch(e){
-       if(signal.aborted)return;
-       $('#libLimit').textContent=failure(e);
-       if(e.status===409){
-         if(update)$('#libConflict').hidden=false;
-         else creatingKey=null;
-       }
-     }finally{
-       layout.inert=false;
-       submit.textContent=label;
-     }
-   }
-   submit.onclick=()=>publish();
+   submit.onclick=()=>{
+     if(!picked.size||submit.disabled)return;
+     const row=decode(encode(name.value,[...picked]));
+     if(!row){toast('Сократите подборку');return}
+     keep(row);
+     location.hash=row.hash;
+   };
    if(editing)$('#libSaveAs').onclick=()=>publish(true);
    draw();
  }
@@ -503,9 +454,9 @@ const sharedFonts=(function collections() {
     <div class="lib-actions"><button type="button" class="pill dark" id="libCopy">Скопировать ссылку</button>
     ${owner?'<button type="button" class="pill soft" id="libEdit">Редактировать</button>':''}
     <button type="button" class="pill soft" id="libSave">${kept?'В журнале ↗':'Сохранить в журнал'}</button>
-    <button type="button" class="pill soft" id="libClone">${id?'Создать копию':'Создать обновляемую'}</button></div></div>
+    <button type="button" class="pill soft" id="libClone">${id?'Создать копию':'Изменить копию'}</button></div></div>
     <input id="libURL" aria-label="Ссылка на подборку" readonly hidden>
-    ${!id?'<p>Это снимок. Чтобы вносить правки, создайте обновляемую подборку и один раз разошлите новую ссылку.</p>':''}
+    ${!id?'<p>Ссылка содержит текущую версию подборки. После изменений отправьте новую ссылку.</p>':''}
     ${owner?`<p class="lib-notice">${privateMode?'Браузер не сохранил доступ. Скопируйте код редактора до закрытия страницы.':'Ссылка для читателей останется прежней. Сохраните код редактора для доступа с другого устройства.'}</p>`:''}
     <p id="libUnavailable" hidden>Часть шрифтов больше недоступна в каталоге.</p>
     <p id="libOffline" role="status" hidden>Не удалось проверить обновления. Показана последняя загруженная версия.</p>

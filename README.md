@@ -10,17 +10,17 @@
 
 Каталог: `catalog.json`, массив объектов с полями `name, slug, author, class, license, styles, variable, italic, weights, files, license_files, source`.
 
-Витрина и файлы на GitHub Pages: https://perasperadastranew.github.io/fonts/
+Витрина и файлы на GitHub Pages: https://redheadesign.github.io/fonts/
 
 ```
-https://perasperadastranew.github.io/fonts/catalog.json
-https://perasperadastranew.github.io/fonts/fonts/<slug>/<file>
+https://redheadesign.github.io/fonts/catalog.json
+https://redheadesign.github.io/fonts/fonts/<slug>/<file>
 ```
 
 ```css
 @font-face {
   font-family: "Involve";
-  src: url("https://perasperadastranew.github.io/fonts/fonts/involve/Involve-Regular.ttf");
+  src: url("https://redheadesign.github.io/fonts/fonts/involve/Involve-Regular.ttf");
 }
 ```
 
