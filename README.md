@@ -1,9 +1,13 @@
-# Шрифты Perasperadastra
+# Астра Фонт на GitHub Pages
 
-Бесплатные шрифты с полной кириллицей для студентов школы Perasperadastra: для мини-приложения «Подготовка экипажа» и сайта школы.
+[Открыть каталог](https://redheadesign.github.io/fonts/) · [Скачать данные для ИИ](https://redheadesign.github.io/fonts/mcp/fonts.json)
+
+Автономная версия библиотеки Perasperadastra. GitHub Pages публикует корень ветки main. Сохраните также ветку files с ZIP-архивами. Перед обновлением из оригинала проверяйте CNAME, адреса загрузки и интеграции.
+
+Подборки передаются в ссылке и сохраняются в браузере. После изменения отправьте новую ссылку. Не включайте в название личные данные. Серверное редактирование, статистика, Telegram и облачный MCP отключены. Исходники Workers сохранены отдельно и требуют собственных баз D1.
 
 - 980 шрифтов. В каждом проверены полный русский алфавит (с Ё, Й, Ъ), «», — и №.
-- Файлы взяты у авторов: со страниц на GitHub, GitLab, itch.io и авторских сайтов. Ссылка на источник лежит в `fonts/<шрифт>/SOURCE.txt`.
+- Файлы взяты у авторов: со страниц на GitHub, GitLab, itch.io и авторских сайтов. Ссылка на источник лежит в SOURCE.txt внутри архива.
 - Для части гарнитур действуют условия автора. Перед использованием проверьте лицензию в карточке шрифта.
 
 ## Как подключить
@@ -14,13 +18,13 @@
 
 ```
 https://redheadesign.github.io/fonts/catalog.json
-https://redheadesign.github.io/fonts/fonts/<slug>/<file>
+https://redheadesign.github.io/fonts/web/<slug>/<file>.woff2
 ```
 
 ```css
 @font-face {
   font-family: "Involve";
-  src: url("https://redheadesign.github.io/fonts/fonts/involve/Involve-Regular.ttf");
+  src: url("https://redheadesign.github.io/fonts/web/involve/Involve-Regular.woff2");
 }
 ```
 

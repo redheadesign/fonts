@@ -1,6 +1,6 @@
 import catalogue from '../catalog.json' with {type:'json'};
 
-const origin = 'https://fonts.perasperadastra.ru';
+const origin = 'https://redheadesign.github.io';
 const fonts = new Set(catalogue.map(row => row.slug));
 const fontEvents = new Set([
   'font','quick','download','fallback','author','favorite','unfavorite',

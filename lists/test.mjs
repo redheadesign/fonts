@@ -10,7 +10,7 @@ const burst={limit:async()=>({success:true})};
 const env={EVENTS:burst,READ:burst,WRITE:burst,CREATE:burst,DB:{
   prepare:sql=>({bind:(...args)=>({first:async()=>db.prepare(sql).get(...args),all:async()=>({results:db.prepare(sql).all(...args)})})})
 }};
-const origin='https://fonts.perasperadastra.ru';
+const origin='https://redheadesign.github.io';
 const good='a'.repeat(64), other='b'.repeat(64);
 async function request(method,path,status,key,body,options={}) {
   const headers={origin,...options};

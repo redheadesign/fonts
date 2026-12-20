@@ -1,6 +1,6 @@
 # MCP-сервер библиотеки шрифтов
 
-Подключает fonts.perasperadastra.ru к Claude, ChatGPT, Cursor и другим ИИ-инструментам по протоколу MCP. Это Cloudflare Worker без состояния: он берёт данные из `mcp/fonts.json` (его отдаёт GitHub Pages) и кеширует их на 10 минут. Раздел `restricted` содержит гарнитуры без прямой раздачи ZIP. Worker объединяет его с `fonts` при чтении, старые версии видят только доступные ZIP.
+Подключает redheadesign.github.io/fonts к Claude, ChatGPT, Cursor и другим ИИ-инструментам по протоколу MCP. Это Cloudflare Worker без состояния: он берёт данные из `mcp/fonts.json` (его отдаёт GitHub Pages) и кеширует их на 10 минут. Раздел `restricted` содержит гарнитуры без прямой раздачи ZIP. Worker объединяет его с `fonts` при чтении, старые версии видят только доступные ZIP.
 
 Правила ручной проверки хранятся в `mcp/audit.json`. После правок запустите `python3 mcp/apply_audit.py` и `node mcp/audit-test.mjs`, проверьте изменения в index.html и mcp/fonts.json. Оригинальные архивы скрипт не меняет.
 
@@ -36,7 +36,6 @@ git add mcp/fonts.json && git commit -m "MCP: обновлены данные" &
    ```
 3. Адрес для подключения: `https://pada-fonts-mcp.<аккаунт>.workers.dev/mcp`.
 
-Чтобы был свой адрес (`mcp.fonts.perasperadastra.ru`), домен должен обслуживаться Cloudflare. Тогда раскомментируй `routes` в `wrangler.toml` и снова запусти `npx wrangler deploy`.
 
 ## Проверка
 

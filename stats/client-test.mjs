@@ -10,7 +10,7 @@ function load(navigator={},tags='') {
   const window={astraEvents:[['page','catalog']]};
   runInNewContext(code,{
     window,navigator,URL,URLSearchParams,innerWidth:390,addEventListener(){},
-    location:new URL('https://fonts.perasperadastra.ru/?utm_source=tg&secret=test'+tags),
+    location:new URL('https://redheadesign.github.io/?utm_source=tg&secret=test'+tags),
     document:{addEventListener(){},referrer:''},
     localStorage:{setItem:(k,v)=>store.set(k,v),getItem:k=>store.get(k)},
     Date:class extends Date {static now(){return clock}},

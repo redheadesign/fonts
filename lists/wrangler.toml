@@ -10,7 +10,7 @@ enabled = false
 [[d1_databases]]
 binding = "DB"
 database_name = "pada-fonts-lists"
-database_id = "8717cff6-3df8-498c-8bdd-18bd2854e034"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
 
 [[ratelimits]]
 name = "CREATE"

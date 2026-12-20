@@ -15,7 +15,7 @@ const env = {
 };
 async function send(rows,options={}) {
   const body = JSON.stringify(rows);
-  const headers = {origin:'https://fonts.perasperadastra.ru','content-length':String(Buffer.byteLength(body)),...options};
+  const headers = {origin:'https://redheadesign.github.io','content-length':String(Buffer.byteLength(body)),...options};
   return (await worker.fetch(new Request('https://worker.test/count',{method:'POST',headers,body}),env)).status;
 }
 const font = ['download','inter'];

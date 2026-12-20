@@ -210,7 +210,7 @@ function utm(){
   $('linkStatus').textContent='';
   const valid=$('utmDay').value.startsWith('20')&&$('utmN').validity.valid&&$('utmN').value;
   $('copyLink').disabled=!valid;
-  $('utmLink').value=valid?'https://fonts.perasperadastra.ru/?utm_source='+$('utmSource').value+'&utm_campaign=af-'+$('utmDay').value.replaceAll('-','')+'-'+String(Number($('utmN').value)).padStart(2,'0'):'';
+  $('utmLink').value=valid?'https://redheadesign.github.io/fonts/?utm_source='+$('utmSource').value+'&utm_campaign=af-'+$('utmDay').value.replaceAll('-','')+'-'+String(Number($('utmN').value)).padStart(2,'0'):'';
 }
 $('utm').oninput=utm;
 $('copyLink').onclick=async()=>{
@@ -243,7 +243,7 @@ function render() {
     const row=node('div','');row.className='rank';
     const sample=node('div','');sample.className='glyph';sample.setAttribute('aria-hidden','true');
     const label=node('div',''),name=node('a',fonts[slug]?.[0]||slug);
-    name.href='https://fonts.perasperadastra.ru/#/font/'+encodeURIComponent(slug);
+    name.href='https://redheadesign.github.io/fonts/#/font/'+encodeURIComponent(slug);
     name.target='_blank';name.rel='noopener noreferrer';
     const bar=node('i','');bar.style.width=100*n/top[0][1]+'%';label.append(name,bar);
     row.append(node('small',String(i+1).padStart(2,'0')),sample,label,node('b',format(n)));

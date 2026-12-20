@@ -1,7 +1,7 @@
 import catalog from '../catalog.json' with {type:'json'};
 
 const slugs = new Set(catalog.map(f=>f.slug));
-const site = 'https://fonts.perasperadastra.ru';
+const site = 'https://redheadesign.github.io';
 const headers = {
   'Access-Control-Allow-Origin':site,
   'Access-Control-Allow-Methods':'GET, POST, PUT, DELETE, OPTIONS',

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const source=readFileSync(new URL('../collections.js',import.meta.url),'utf8');
-const site='https://fonts.perasperadastra.ru/';
+const site='https://redheadesign.github.io/';
 const first='a'.repeat(32), second='b'.repeat(32);
 const font=['Metabola (Жук)'];font[7]='metabola-zhuk';
 const hash=id=>'#/collection?id='+id;
