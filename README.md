@@ -1,6 +1,6 @@
 # Астра Фонт на GitHub Pages
 
-[Открыть каталог](https://redheadesign.github.io/fonts/) · [Скачать данные для ИИ](https://redheadesign.github.io/fonts/mcp/fonts.json)
+[Открыть каталог](https://redheadesign.github.io/fonts/) · [Скачать данные для ИИ](https://redheadesign.github.io/fonts/mcp/fonts.json) · [Поддержать этот форк](https://donatex.gg/donate/redheadesign)
 
 Автономная версия библиотеки Perasperadastra. GitHub Pages публикует корень ветки main. Сохраните также ветку files с ZIP-архивами. Перед обновлением из оригинала проверяйте CNAME, адреса загрузки и интеграции.
 
